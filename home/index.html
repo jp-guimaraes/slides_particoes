@@ -424,6 +424,7 @@ MBR</p>
 <h1 id="exemplo-backup-automático">Exemplo: backup automático</h1>
 <p>RTC (<em>Real Time Clock</em>): relógio da placa-mãe</p>
 <p>Setup: <em>RTC Alarm</em> / <em>Resume by Alarm</em> / <em>BIOS Power-On</em></p>
+<p>Ou pelo sistema: <code>rtcwake</code> (Linux) grava o alarme no RTC</p>
 <p>Domingo, 3h → liga sozinho → sincroniza → desliga</p>
 <p>Data/hora errada → tarefa não dispara</p>
 <p><img src="images/setup-configuracoes.png" alt=""></p>
@@ -1037,6 +1038,11 @@ Boot0001* Windows Boot Manager  -&gt; nvme0n1p1 (ESP do Windows)
 <li>Apita solto? Botão com defeito</li>
 </ul>
 </section><section>
+<h1 id="botão-quebrado">Botão quebrado?</h1>
+<p>Curto rápido nos <strong>dois pinos do botão</strong> (painel frontal)</p>
+<p>Chave de fenda, clipe → placa-mãe recebe o mesmo sinal</p>
+<p>⚠️ Só esses dois pinos · só um instante</p>
+</section><section>
 <h1 id="manual-da-placa-mãe">Manual da placa-mãe</h1>
 <p>Melhor amigo do técnico</p>
 <p>Nome impresso na placa → site do fabricante → <strong>manual do usuário</strong></p>
@@ -1059,14 +1065,16 @@ Boot0001* Windows Boot Manager  -&gt; nvme0n1p1 (ESP do Windows)
 <ol start="3">
 <li>Placa-mãe envia sinal a fonte, requisitando alimentação</li>
 </ol>
-<p><img src="images/atx-24-pinos-pinout.gif" alt=""></p>
+<p><img src="images/atx-24-pinos-pt.png" alt=""></p>
+<p>Fonte na tomada: só o <strong>+5 V SB</strong> (roxo)</p>
+<p>Curto <strong>verde (PS_ON)</strong> + <strong>preto (COM)</strong> → fonte liga</p>
 <img src="images/conector-atx-foto.jpg" alt="drawing" width="200"/>
 </section><section>
 <ol start="4">
 <li>Fonte atinge tensões de regime, sinaliza FLAG do PWR_OK</li>
 </ol>
 <p><img src="images/pwr-ok-sinal.png" alt=""></p>
-<img src="images/atx-24-pinos-pinout.gif" width="400"/>
+<img src="images/atx-24-pinos-pt.png" width="400"/>
 </section><section>
 <ol start="5">
 <li>Procedimentos iniciais da placa-mãe</li>
@@ -1090,11 +1098,15 @@ Boot0001* Windows Boot Manager  -&gt; nvme0n1p1 (ESP do Windows)
 <p>Difícil? <strong>Parafuso escondido</strong> → não force</p>
 <p>Por dentro: bateria · fonte externa · <em>heat pipe</em></p>
 <p>SSD M.2: 1 parafuso, levanta e desliza</p>
+<p>Remontagem: parafusos <strong>em X</strong>, sem apertar → depois aperta (em X)</p>
+<p>Cabos flat: conector com <strong>trava</strong> (levanta → puxa)</p>
 </section><section>
 <h1 id="protocolo">Protocolo</h1>
 <p>Computador <strong>sem tela</strong>?</p>
 <p>Problema <strong>antes</strong> do sistema operacional: memória, placa-mãe, fonte, processador</p>
 <p>Teste: retirar a RAM ou o processador num computador funcionando e ver a falha no POST</p>
+<p>Notebook (30/11): sem NVMe → <strong>dá tela</strong> · sem 1 de 2 RAM → alerta &ldquo;memória mudou&rdquo;</p>
+<p><strong>Isolar:</strong> só o essencial · uma hipótese por vez (slot? módulo?)</p>
 </section><section>
 <h1 id="sinal-de-vídeo">Sinal de vídeo</h1>
 <p>&ldquo;dar tela&rdquo;</p>
@@ -1258,7 +1270,7 @@ Boot0001* Windows Boot Manager  -&gt; nvme0n1p1 (ESP do Windows)
 <ul>
 <li><a href="http://fab.academany.org/2018/labs/fablaboulu/students/ari-vuokila/images/Week16/Button.png">Fab Academy — Ari Vuokila</a> — diagrama original do botão momentâneo; redesenhado em português (<code>botao-power-momentaneo.png</code>, também no livro, Cap. 8, §8.3.1)</li>
 <li><a href="https://commons.wikimedia.org/wiki/File:JPANEL_MB_IMG_1121.JPG">Wikimedia Commons — JPANEL MB IMG 1121</a> (Hans Haase, CC BY-SA 4.0) — conector do painel frontal</li>
-<li><a href="https://www.smpspowersupply.com/connector_atx_pinout.GIF">smpspowersupply.com — ATX pinout</a></li>
+<li><a href="https://www.smpspowersupply.com/connector_atx_pinout.GIF">smpspowersupply.com — ATX pinout</a> — diagrama original do conector de 24 pinos; redesenhado em português (<code>atx-24-pinos-pt.png</code>)</li>
 <li><a href="https://lh3.googleusercontent.com/tEkBRaoHCS899VfE7MJ0Nmkmy0ALADRFKYeIUyda0qh9a7x1Wgs8ZLMmboLQtkV-qlr0cZGMTvGVJcJ4CpxTvvExtp73G6hDviGgIr0SYvNJNCELrmSQXa1obw">lh3.googleusercontent.com</a> (sinal PWR_OK; origem original não identificada)</li>
 <li><a href="https://i.stack.imgur.com/O8mMO.jpg">Stack Exchange</a>, <a href="https://i.stack.imgur.com/1RfLi.jpg">Stack Exchange</a></li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Flow-diagram-computer-booting-sequences.jpg">Wikimedia Commons — Flow diagram computer booting sequences</a></li>
